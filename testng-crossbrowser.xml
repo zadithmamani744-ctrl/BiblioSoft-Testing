@@ -1,0 +1,7 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Yessmi - Cross Browser" verbose="2" parallel="false">
+    <test name="Firefox">
+        <parameter name="navegador" value="firefox"/>
+        <classes><class name="tests.LoginTest"/></classes>
+    </test>
+</suite>

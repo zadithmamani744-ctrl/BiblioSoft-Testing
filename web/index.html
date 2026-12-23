@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BiblioSoft: sistema académico para organizar y administrar libros.">
+<title>BiblioSoft | Biblioteca digital</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#inicio" aria-label="BiblioSoft inicio"><span class="brand-icon">📚</span><span><b>BiblioSoft</b><small>Biblioteca digital</small></span></a><span class="top-note">Organiza · Aprende · Comparte</span></header>
+<main class="container" id="inicio">
+<section class="welcome"><div><span class="eyebrow">TU ESPACIO DE LECTURA</span><h1>Una biblioteca más <em>ordenada</em></h1><p>Registra tus libros, encuentra tus lecturas favoritas y mantén tu colección organizada.</p></div><div class="welcome-art" aria-hidden="true">📖</div></section>
+<section class="stats" aria-label="Resumen"><article class="stat"><span class="stat-icon">📚</span><div><small>Total de libros</small><strong id="totalLibros">0</strong></div></article><article class="stat"><span class="stat-icon">🏷️</span><div><small>Categorías</small><strong id="totalCategorias">0</strong></div></article><article class="stat"><span class="stat-icon">🔎</span><div><small>Resultados visibles</small><strong id="totalVisibles">0</strong></div></article></section>
+<div class="layout">
+<section class="panel form-panel"><div class="panel-heading"><div><span class="eyebrow">NUEVA COLECCIÓN</span><h2>Registrar un libro</h2></div><span class="heading-icon">＋</span></div>
+<form id="formLibro" novalidate><div class="field"><label for="titulo">Título del libro</label><input id="titulo" name="titulo" type="text" maxlength="120" placeholder="Ej. El principito" required></div><div class="field"><label for="autor">Autor</label><input id="autor" name="autor" type="text" maxlength="100" placeholder="Nombre del autor" required></div><div class="field"><label for="categoria">Categoría</label><select id="categoria" name="categoria" required><option value="">Selecciona una categoría</option><option>Novela</option><option>Ciencia</option><option>Historia</option><option>Infantil</option><option>Tecnología</option><option>Educación</option></select></div><button class="button primary" id="btnRegistrar" type="submit"><span>＋</span> Guardar libro</button><p class="message" id="mensaje" role="status" aria-live="polite"></p></form></section>
+<section class="panel library-panel"><div class="panel-heading library-heading"><div><span class="eyebrow">TU COLECCIÓN</span><h2>Mis libros</h2></div><span class="book-count" id="contadorEtiqueta">Cargando...</span></div><div class="toolbar"><label class="search-wrap"><span>⌕</span><input class="search" id="buscar" type="search" placeholder="Buscar por título o autor..." aria-label="Buscar libros"></label><select id="filtroCategoria" aria-label="Filtrar categoría"><option value="">Todas las categorías</option><option>Novela</option><option>Ciencia</option><option>Historia</option><option>Infantil</option><option>Tecnología</option><option>Educación</option></select></div><div class="connection" id="estadoConexion"><span class="dot"></span><span>Conectando con la biblioteca...</span></div><div class="book-list" id="listaLibros" aria-live="polite"><div class="empty">Cargando libros...</div></div></section>
+</div></main><footer>BiblioSoft · Proyecto académico de Desarrollo de Sistemas de Información</footer><script src="app.js" defer></script></body></html>

@@ -1,0 +1,62 @@
+{
+  "info": {
+    "name": "API Proyecto Final",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://jsonplaceholder.typicode.com" },
+    { "key": "postId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Crear post (POST)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 201', () => pm.response.to.have.status(201));",
+        "pm.test('Responde rápido', () => pm.expect(pm.response.responseTime).to.be.below(3000));",
+        "pm.test('Devuelve id', () => pm.expect(pm.response.json()).to.have.property('id'));"
+      ]}}],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"prueba\",\"body\":\"hola\",\"userId\":1}" },
+        "url": "{{baseUrl}}/posts"
+      }
+    },
+    {
+      "name": "2. Listar posts (GET)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Es una lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+      ]}}],
+      "request": { "method": "GET", "url": "{{baseUrl}}/posts" }
+    },
+    {
+      "name": "3. Consultar un post (GET)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Tiene título', () => pm.expect(pm.response.json()).to.have.property('title'));"
+      ]}}],
+      "request": { "method": "GET", "url": "{{baseUrl}}/posts/{{postId}}" }
+    },
+    {
+      "name": "4. Actualizar post (PUT)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));",
+        "pm.test('Título actualizado', () => pm.expect(pm.response.json().title).to.eql('actualizado'));"
+      ]}}],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"id\":1,\"title\":\"actualizado\",\"body\":\"hola\",\"userId\":1}" },
+        "url": "{{baseUrl}}/posts/{{postId}}"
+      }
+    },
+    {
+      "name": "5. Borrar post (DELETE)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status 200', () => pm.response.to.have.status(200));"
+      ]}}],
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/posts/{{postId}}" }
+    }
+  ]
+}

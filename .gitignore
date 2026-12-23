@@ -1,0 +1,24 @@
+# IntelliJ / Java / Maven
+.idea/
+*.iml
+target/
+.classpath
+.project
+.settings/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secretos y configuracion local
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Archivos temporales
+*.tmp
+*.bak

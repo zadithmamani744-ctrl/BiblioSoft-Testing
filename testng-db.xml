@@ -1,0 +1,7 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Yessmi - Pruebas con MySQL" verbose="2" parallel="false">
+    <test name="Login con datos de base de datos">
+        <parameter name="navegador" value="chrome"/>
+        <classes><class name="tests.LoginBDTest"/></classes>
+    </test>
+</suite>

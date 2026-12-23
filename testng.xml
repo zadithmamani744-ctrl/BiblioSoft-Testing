@@ -1,0 +1,7 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="BiblioSoft - Pruebas funcionales" verbose="2" parallel="false">
+ <test name="Pruebas de biblioteca en Chrome">
+  <parameter name="navegador" value="chrome"/>
+  <classes><class name="tests.BiblioTest"/></classes>
+ </test>
+</suite>
